@@ -180,7 +180,7 @@ const mark=(cls,lit,anim)=>`<svg class="${cls}" viewBox="306 0 122 146" aria-hid
 const pickBtn=(val,inner)=>`<button class="${S.a[S.s]===val?'sel':''}" data-pick="${val}">${inner}</button>`;
 const npsGrid=()=>`<div class="nps">${Array.from({length:11},(_,n)=>pickBtn(n,ar(n))).join('')}</div><div class="ends"><span>٠ = ما أنصح</span><span>${ar(10)} = أنصح بشدة</span></div>`;
 const chips=()=>`<div class="chips">${CH.map(c=>`<button data-chip="${c}" aria-pressed="${S.chips.includes(c)}">${c}</button>`).join('')}</div>`;
-const note=()=>`<textarea id="note" aria-label="ملاحظتك" placeholder="اختياري">${S.note.replace(/</g,'&lt;')}</textarea>${low()?`<button class="callme" data-act="call" aria-pressed="${S.call}"><i></i><span>أبغى أحد يتواصل معي</span></button>`:''}`;
+const note=()=>`<textarea id="note" aria-label="ملاحظتك" placeholder="اختياري">${S.note.replace(/</g,'&lt;')}</textarea><button class="callme" data-act="call" aria-pressed="${S.call}"><i></i><span>أبغى أحد يتواصل معي <small style="opacity:.7">(اختياري)</small></span></button>`;
 const foot=()=>S.s===5?`<div class="foot"><button class="cta" data-act="next" ${S.chips.length?'':'disabled'}>التالي</button></div>`:S.s===6?`<div class="foot">${FAIL?'<div class="sub" role="alert" style="text-align:center;margin-bottom:8px">ما انرسل ردك. تأكد من الإنترنت وحاول مرة ثانية.</div>':''}<button class="cta" data-act="send" ${SENDING?'disabled':''}>${SENDING?'جاري الإرسال':'إرسال'}</button></div>`:'';
 const backBtn=()=>`<button class="back" data-act="back">رجوع</button>`;
 
@@ -218,7 +218,7 @@ app.addEventListener('click',e=>{
 });
 async function send(){
  if(SENDING)return;SENDING=true;FAIL=false;render();
- const a=S.a,body={id:ID,c:CODE,q1:W[5-a[1]],q2:E[5-a[2]],q3:W[5-a[3]],q4:a[4],q5:S.chips,q6:S.note.trim(),contact:low()&&S.call};
+ const a=S.a,body={id:ID,c:CODE,q1:W[5-a[1]],q2:E[5-a[2]],q3:W[5-a[3]],q4:a[4],q5:S.chips,q6:S.note.trim(),contact:S.call};
  let ok=false;
  try{const t=new AbortController(),h=setTimeout(()=>t.abort(),20000);const r=await fetch(window.SURVEY_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:t.signal});clearTimeout(h);ok=(await r.json()).ok===true}catch(e){}
  SENDING=false;if(ok)go(7);else{FAIL=true;render()}
