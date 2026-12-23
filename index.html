@@ -153,7 +153,7 @@ function render(){
 async function call(url,o){const t=new AbortController(),h=setTimeout(()=>t.abort(),25000);try{return await(await fetch(url,{...o,signal:t.signal})).json()}finally{clearTimeout(h)}}
 async function load(){
  if(STOP)return render();NET=false;WAIT=true;render();
- try{const r=await call(window.SURVEY_ENDPOINT+'?c='+CODE);if(r.ok){F=r.form;WAIT=false}else if(WHY[r.why])STOP=r.why;else NET=true}catch(e){NET=true}
+ try{const r=await call(window.SURVEY_ENDPOINT+'?k='+CODE);if(r.ok){F=r.form;WAIT=false}else if(WHY[r.why])STOP=r.why;else NET=true}catch(e){NET=true}
  render();
 }
 function slider(){
