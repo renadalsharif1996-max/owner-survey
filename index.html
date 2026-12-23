@@ -166,6 +166,7 @@ const THANKS='رأيك محل اهتمامنا وسيراجع من فريق تج
 const PRIV='ردك يطلع عليه فريق تجربة العميل';
 const app=document.getElementById('app');
 let ID=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10));
+addEventListener('hashchange',()=>location.reload()); // رابط عميل آخر في نفس الصفحة يبدأ استبيانا جديدا
 const CODE=(()=>{const c=new URLSearchParams(location.search).get('c')||location.hash.slice(1);return /^[A-Za-z0-9-]{4,40}$/.test(c)?c:''})();
 let SENDING=false,FAIL=false;
 let S={v:'B',s:0,a:{},chips:[],call:false,note:''},lock=false;
