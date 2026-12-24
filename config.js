@@ -1,1 +1,2 @@
-window.SURVEY_ENDPOINT='https://script.google.com/macros/s/AKfycbxvOY1tH-VOUJUL2xAOZGn9FfoqN2rGb94-J8VyOjnEBjyHT_jYgfIVZLraDyO_wQlj/exec';
+// استقبال الإجابات صار في خادم الاستبيان، ولا يستعمل هذا الملف. وسمه في index.html يبقى لأن الخادم يستبدله
+window.SURVEY_ENDPOINT = '';
